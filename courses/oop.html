@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>البرمجة الكائنية | قطمة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d1727;color:#f4ecdd;font-family:'Cairo',sans-serif;padding:44px 20px 90px;
+background-image:radial-gradient(circle at 20% 0%,#2a3f5f55,transparent 45%)}
+.wrap{max-width:900px;margin:0 auto}
+a{color:inherit}
+h1{font-size:33px;margin-bottom:8px;line-height:1.35}
+.en{color:#8d8172;font-size:15px;direction:ltr;margin-bottom:22px}
+.lead{color:#c3b4a0;font-size:16.5px;line-height:2;margin-bottom:10px}
+.back{display:inline-block;color:#e8c9a0;font-size:14px;text-decoration:none;margin-bottom:26px}
+.back:hover{text-decoration:underline}
+.sec{margin-top:42px}
+.sech{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.sech .n{width:32px;height:32px;border-radius:9px;background:#96394f;display:flex;align-items:center;
+justify-content:center;font-weight:700;font-size:15px;flex:0 0 32px}
+.sech h2{font-size:21px;font-weight:700}
+.secsub{color:#8d8172;font-size:13.5px;margin:0 0 16px 44px}
+.card{background:#111d2f;border:1px solid #22324a;border-radius:14px;padding:18px 20px}
+.req{list-style:none}
+.req li{position:relative;padding-right:22px;margin-bottom:12px;font-size:15.5px;line-height:1.95;color:#ddd0bd}
+.req li:last-child{margin-bottom:0}
+.req li:before{content:'\25C6';position:absolute;right:0;top:2px;color:#96394f;font-size:10px}
+.req b{color:#fff;font-weight:600}
+.subhead{font-size:13.5px;color:#8d8172;margin:22px 0 10px}
+.del{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border:1px solid #22324a;border-radius:12px;
+background:#111d2f;text-decoration:none;margin-bottom:10px;transition:border-color .15s,background .15s}
+a.del:hover{border-color:#96394f;background:#16233a}
+.di{flex:0 0 26px;text-align:center;font-size:14px;padding-top:2px}
+.dt{flex:1}
+.dt b{display:block;font-size:15.5px;margin-bottom:4px;line-height:1.7}
+.dt i{font-style:normal;color:#9c8f7e;font-size:14px;line-height:1.85;display:block}
+.dg{color:#8d8172;font-size:11.5px;border:1px solid #2a3a52;border-radius:6px;padding:2px 7px;
+white-space:nowrap;flex:0 0 auto;margin-top:3px}
+.who{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #1b2942;font-size:15px}
+.who:last-child{border-bottom:0}
+.who .nm{flex:1}
+.who .files{color:#9c8f7e;font-size:13px;direction:ltr;text-align:left}
+.who.me{background:#1a2a1f;border-radius:9px;padding:11px 12px;border:1px solid #2c4a35;margin:4px -12px}
+.who.me .nm b{color:#9fd8a0}
+.own{background:linear-gradient(180deg,#152a1e,#111d2f);border:1px solid #2c4a35;border-radius:14px;padding:20px;margin-top:16px}
+.own h4{font-size:16.5px;margin-bottom:10px;color:#9fd8a0}
+.own ul{list-style:none;margin-top:6px}
+.own li{position:relative;padding-right:20px;margin-bottom:9px;font-size:15px;line-height:1.9;color:#c9bca8}
+.own li:before{content:'\2190';position:absolute;right:0;color:#9fd8a0}
+.qa{border-right:3px solid #96394f;padding-right:14px;margin-bottom:20px}
+.chap{background:#111d2f;border:1px solid #2c4a35;border-radius:14px;padding:20px 22px;margin-top:16px}
+.chap h4{font-size:17px;color:#9fd8a0;margin-bottom:4px}
+.chap .cn{color:#8d8172;font-size:13px;margin-bottom:16px}
+.chap h5{font-size:15px;color:#e8c9a0;margin:18px 0 8px}
+.chap p{font-size:15px;line-height:2.05;color:#ddd0bd;margin-bottom:8px}
+.chap b{color:#fff;font-weight:600}
+.chap ul{list-style:none;margin:4px 0 0}
+.chap li{position:relative;padding-right:18px;margin-bottom:10px;font-size:15px;line-height:1.95;color:#c9bca8}
+.chap li:before{content:'\2022';position:absolute;right:0;color:#9fd8a0}
+.qa:last-child{margin-bottom:0}
+.q{font-size:15.5px;font-weight:600;margin-bottom:6px;line-height:1.8}
+.a{font-size:15px;color:#b9aa96;line-height:2}
+.a span{color:#6f6558;font-size:13px}
+.note{margin-top:34px;color:#7d7263;font-size:13px;line-height:1.9}
+.wait{background:#1b1f2b;border:1px dashed #3a4a63;border-radius:14px;padding:20px;color:#b9aa96;
+font-size:15.5px;line-height:2}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}}
+.card2{background:#16233a;border:1px solid #26374f;border-radius:14px;padding:18px;text-decoration:none;
+display:block;transition:border-color .15s,background .15s}
+.card2:hover{border-color:#96394f;background:#1b2a45}
+.card2 .num{width:34px;height:34px;border-radius:50%;background:#96394f;display:flex;align-items:center;
+justify-content:center;font-weight:700;font-size:15px;margin-bottom:12px}
+.card2 b{display:block;font-size:18px;margin-bottom:3px}
+.card2 i{font-style:normal;color:#8d8172;font-size:13px;direction:ltr;display:block}
+.card2 .st{margin-top:12px;font-size:12.5px;color:#c3b4a0}
+.card2.soon{opacity:.72}
+.card2.soon .num{background:#3a4a63}
+.badge{display:inline-block;background:#1f3b2e;color:#8fd6a8;border-radius:6px;padding:2px 8px;font-size:11.5px}
+.badge.w{background:#3a3325;color:#e0c58a}
+</style>
+</head>
+<body><div class="wrap">
+<a class="back" href="index.html">&larr; كل المواد</a>
+<h1>البرمجة الكائنية</h1>
+<p class="en">Object Oriented Programming</p>
+<p class="lead">أصعب مادة في الترم. العملي فيها تاسك C++ واحد: كلاس Rectangle، وامتحان العملي ورقي يوم الخميس ١٧ ديسمبر.</p>
+
+<div class="sec">
+<div class="sech"><span class="n">١</span><h2>المطلوب في المادة</h2></div>
+<p class="secsub">نص التاسك العملي اللي الدكتور نزّله، بالمعنى.</p>
+<div class="card"><ul class="req"><li>التاسك العملي <b>Assignment 01 &mdash; Task 1</b>: نعمل كلاس <b>Rectangle</b>.</li><li>البيانات (<b>member data</b>): <b>length</b> و <b>height</b> بتوع المستطيل.</li><li>دوال: <b>إدخال</b> قيم الكلاس من المستخدم، و<b>عرض</b> القيم، و<b>حساب المحيط</b>، و<b>حساب المساحة</b>.</li><li><b>Default constructor</b> بيصفّر القيمتين.</li><li>في <b>main</b> نعمل <b>اتنين object</b> من الكلاس، ونطبع محيط ومساحة كل واحد.</li><li>العملي كله على <b>C++</b>، والامتحان <b>ورقي</b> يوم <b>الخميس ١٧ ديسمبر</b>.</li></ul></div>
+</div>
+
+<div class="sec">
+<div class="sech"><span class="n">٢</span><h2>اللي هنسلمه</h2></div>
+<p class="secsub">الحاجات اللي احنا عملناها بإيدينا وبنسلّمها فعلاً — كل واحدة وشرحها تحتها.</p>
+<a class="del" href="oop/rectangle.cpp" target="_blank" rel="noopener"><span class="di">{ }</span><span class="dt"><b>rectangle.cpp</b><i>الكلاس كامل في ملف واحد: الـ <span dir="ltr" style="display:inline-block">length</span> والـ <span dir="ltr" style="display:inline-block">height</span>، والـ default constructor اللي بيصفّرهم، ودوال الإدخال والعرض والمحيط والمساحة، و <span dir="ltr" style="display:inline-block">main</span> فيه الاتنين object وبيطبع محيط ومساحة كل واحد.</i></span><span class="dg">C++</span></a>
+<div class="del"><span class="di">&#9654;</span><span class="dt"><b>طريقة التشغيل</b><i>نزّل الملف، وبعدين <span dir="ltr" style="display:inline-block;font-family:monospace">g++ -std=c++11 rectangle.cpp -o rectangle</span> وبعده <span dir="ltr" style="display:inline-block;font-family:monospace">./rectangle</span>، أو افتحه في Code::Blocks واضغط F9.</i></span><span class="dg">تشغيل</span></div>
+<div class="del"><span class="di">&#9654;</span><span class="dt"><b>شكل التشغيل</b><i>ده ناتج تشغيل حقيقي للملف (الإدخال اللي اتكتب تحت: حرف غلط، بعدين 5 و 3، بعدين 2.5 و 4).</i><pre style="direction:ltr;text-align:left;font-family:monospace;font-size:12.5px;line-height:1.7;color:#b9aa96;background:#0d1727;border:1px solid #22324a;border-radius:10px;padding:12px;margin-top:10px;overflow-x:auto;white-space:pre">Rectangle 1 - values right after the default constructor:
+  length = 0 , height = 0
+Rectangle 1 - enter its values:
+  Enter length:   Not a number, try again:   Enter height: Rectangle 2 - enter its values:
+  Enter length:   Enter height: 
+Rectangle 1:
+  length = 5 , height = 3
+  perimeter = 16
+  area      = 15
+
+Rectangle 2:
+  length = 2.5 , height = 4
+  perimeter = 13
+  area      = 10</pre></span><span class="dg">ناتج</span></div>
+</div>
+
+<div class="sec">
+<p class="subhead">شرح الكود بالفيديو — للمراجعة، مش حاجة بنسلّمها</p>
+<a class="del" href="https://hffcccbugv-arch.github.io/qatma/videos/oop/1-oop-explainer.mp4" target="_blank" rel="noopener"><span class="di">&#9654;</span><span class="dt"><b>تاسك OOP كامل</b><i>rectangle.cpp سطر سطر، وتشغيل البرنامج فعلًا في التيرمنال — <span class="vdur">الفيديو</span></i></span><span class="dg">فيديو</span></a>
+<div class="sech"><span class="n">٣</span><h2>التقسيم / انت مسؤول عن إيه</h2></div>
+<p class="secsub">التاسك ده فردي، مش تيم.</p>
+<div class="own"><h4>كل واحد بيسلّم الكلاس بتاعه بنفسه.</h4><ul><li>اللي هتتسأل فيه هو <b>الكود اللي انت كاتبه</b>، سطر بسطر.</li><li>لو التيم بيسلّم ملف واحد، كل واحد يكتب نسخته من الكلاس ويبقى قادر يشرحها لوحده.</li><li>أهم حاجة تفهمها: ليه البيانات <b>private</b> والدوال <b>public</b>، وليه فيه <b>constructor</b>.</li></ul></div>
+<div class="chap">
+<h4>تلات حاجات لازم تعرفها عن الكود</h4>
+<p class="cn">دول جوه الملف نفسه، ولو الدكتور سأل عنهم الإجابة واضحة.</p>
+<ul>
+<li><b>الكلاس و main في ملف واحد</b> — عشان يتشغّل بأمر واحد، ومفيش داعي لـ header هنا.</li>
+<li><b>مفيش destructor</b> — الكلاس مش بيحجز ذاكرة بالـ <span dir="ltr" style="display:inline-block">new</span>، فالـ destructor الافتراضي كفاية. لو الدكتور طلبه، ضيف <span dir="ltr" style="display:inline-block">~Rectangle() { }</span> وقول إن مفيش ذاكرة محجوزة تتحرر.</li>
+<li><b>الدالة readNumber</b> — بتقرا الرقم وبتتأكد إنه رقم فعلاً، ولو المستخدم كتب حرف بتطلب تاني بدل ما البرنامج يلف.</li>
+</ul>
+</div>
+</div>
+
+<div class="sec">
+<div class="sech"><span class="n">٤</span><h2>أسئلة المناقشة</h2></div>
+<p class="secsub">دي اللي متوقع تتسأل فيها، وكل سؤال تحته إجابة تقدر تقولها بصوتك.</p>
+<div class="qa"><div class="q">إيه الفرق بين class و object؟</div><div class="a"><span>تقولها كده: </span>الكلاس هو التصميم أو القالب: بيقول إيه البيانات وإيه الدوال. الـ object هو حاجة فعلية معمولة من القالب ده، وليه قيم في الذاكرة. عندي كلاس Rectangle، و r1 و r2 اتنين object منه بقيم مختلفة.</div></div>
+<div class="qa"><div class="q">ليه length و height معمولين private؟</div><div class="a"><span>تقولها كده: </span>ده الـ encapsulation: البيانات متتعدلش من بره الكلاس بأي طريقة. أي حد بره الكلاس يقدر يغيّرها بس من خلال دوالي، وأنا اللي بتحكم في القيم اللي تدخل.</div></div>
+<div class="qa"><div class="q">إيه فايدة الـ default constructor؟ وامتى بيتنادى؟</div><div class="a"><span>تقولها كده: </span>بيشتغل أوتوماتيك لما أعمل object من غير قيم: Rectangle r1; وبصفّر length و height، فالـ object بيبدأ بحالة معروفة مش بقيم عشوائية من الذاكرة.</div></div>
+<div class="qa"><div class="q">إيه الفرق بين الـ constructor والـ destructor؟</div><div class="a"><span>تقولها كده: </span>الـ constructor اسمه زي الكلاس وبيشتغل لحظة إنشاء الـ object، ومش بيرجع حاجة. الـ destructor اسمه زي الكلاس وفيه ~ وبيشتغل لما الـ object يخلص، ووظيفته يحرر اللي الكلاس حجزه زي الذاكرة أو الملفات.</div></div>
+<div class="qa"><div class="q">ليه perimeter و area معمولين const؟</div><div class="a"><span>تقولها كده: </span>عشان الدالة دي بتحسب وبترجع قيمة وما بتغيّرش length ولا height. الـ const بتقول ده للكومبايلر، ولو حاولت أغيّر حاجة جواها الكومبايلر يرفض.</div></div>
+<div class="qa"><div class="q">إيه الفرق بين Rectangle r1; و Rectangle r2(5, 3);؟</div><div class="a"><span>تقولها كده: </span>الأولى بتنادي الـ default constructor فالقيم 0 و 0. التانية بتنادي الـ constructor اللي بياخد قيمتين، فالقيم بتبقى 5 و 3 من أول لحظة.</div></div>
+<div class="qa"><div class="q">ليه استخدمت double مش int؟</div><div class="a"><span>تقولها كده: </span>عشان الأطوال ممكن تبقى كسور زي 2.5، والـ int كان هيقطع الجزء العشري ويطلع مساحة غلط.</div></div>
+<div class="qa"><div class="q">لو المستخدم كتب حرف بدل رقم، البرنامج بيعمل إيه؟</div><div class="a"><span>تقولها كده: </span>cin بيفشل وبيبقى في حالة خطأ. الدالة readNumber بتعمل cin.clear عشان تمسح حالة الخطأ، و cin.ignore عشان ترمي السطر الغلط، وبعدين بتطلب الرقم تاني. من غيرهم البرنامج كان هيلف في حلقة لا نهائية.</div></div>
+<div class="qa"><div class="q">إيه الـ encapsulation في الكلاس ده بالتحديد؟</div><div class="a"><span>تقولها كده: </span>البيانات private والدوال public، فالشغل كله من خلال دوال واضحة: إدخال، عرض، محيط، مساحة. مفيش حد من بره بيعدّل length مباشرة.</div></div>
+</div>
+
+<p class="note">الملفات اللي على الصفحة دي بتفتح من نفس الموقع.</p>
+</div><script src="../js/video-duration.js" defer></script></body></html>

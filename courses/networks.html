@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الشبكات | قطمة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d1727;color:#f4ecdd;font-family:'Cairo',sans-serif;padding:44px 20px 90px;
+background-image:radial-gradient(circle at 20% 0%,#2a3f5f55,transparent 45%)}
+.wrap{max-width:900px;margin:0 auto}
+a{color:inherit}
+h1{font-size:33px;margin-bottom:8px;line-height:1.35}
+.en{color:#8d8172;font-size:15px;direction:ltr;margin-bottom:22px}
+.lead{color:#c3b4a0;font-size:16.5px;line-height:2;margin-bottom:10px}
+.back{display:inline-block;color:#e8c9a0;font-size:14px;text-decoration:none;margin-bottom:26px}
+.back:hover{text-decoration:underline}
+.sec{margin-top:42px}
+.sech{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.sech .n{width:32px;height:32px;border-radius:9px;background:#96394f;display:flex;align-items:center;
+justify-content:center;font-weight:700;font-size:15px;flex:0 0 32px}
+.sech h2{font-size:21px;font-weight:700}
+.secsub{color:#8d8172;font-size:13.5px;margin:0 0 16px 44px}
+.card{background:#111d2f;border:1px solid #22324a;border-radius:14px;padding:18px 20px}
+.req{list-style:none}
+.req li{position:relative;padding-right:22px;margin-bottom:12px;font-size:15.5px;line-height:1.95;color:#ddd0bd}
+.req li:last-child{margin-bottom:0}
+.req li:before{content:'\25C6';position:absolute;right:0;top:2px;color:#96394f;font-size:10px}
+.req b{color:#fff;font-weight:600}
+.subhead{font-size:13.5px;color:#8d8172;margin:22px 0 10px}
+.del{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border:1px solid #22324a;border-radius:12px;
+background:#111d2f;text-decoration:none;margin-bottom:10px;transition:border-color .15s,background .15s}
+a.del:hover{border-color:#96394f;background:#16233a}
+.di{flex:0 0 26px;text-align:center;font-size:14px;padding-top:2px}
+.dt{flex:1}
+.dt b{display:block;font-size:15.5px;margin-bottom:4px;line-height:1.7}
+.dt i{font-style:normal;color:#9c8f7e;font-size:14px;line-height:1.85;display:block}
+.dg{color:#8d8172;font-size:11.5px;border:1px solid #2a3a52;border-radius:6px;padding:2px 7px;
+white-space:nowrap;flex:0 0 auto;margin-top:3px}
+.who{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #1b2942;font-size:15px}
+.who:last-child{border-bottom:0}
+.who .nm{flex:1}
+.who .files{color:#9c8f7e;font-size:13px;direction:ltr;text-align:left}
+.who.me{background:#1a2a1f;border-radius:9px;padding:11px 12px;border:1px solid #2c4a35;margin:4px -12px}
+.who.me .nm b{color:#9fd8a0}
+.own{background:linear-gradient(180deg,#152a1e,#111d2f);border:1px solid #2c4a35;border-radius:14px;padding:20px;margin-top:16px}
+.own h4{font-size:16.5px;margin-bottom:10px;color:#9fd8a0}
+.own ul{list-style:none;margin-top:6px}
+.own li{position:relative;padding-right:20px;margin-bottom:9px;font-size:15px;line-height:1.9;color:#c9bca8}
+.own li:before{content:'\2190';position:absolute;right:0;color:#9fd8a0}
+.qa{border-right:3px solid #96394f;padding-right:14px;margin-bottom:20px}
+.chap{background:#111d2f;border:1px solid #2c4a35;border-radius:14px;padding:20px 22px;margin-top:16px}
+.chap h4{font-size:17px;color:#9fd8a0;margin-bottom:4px}
+.chap .cn{color:#8d8172;font-size:13px;margin-bottom:16px}
+.chap h5{font-size:15px;color:#e8c9a0;margin:18px 0 8px}
+.chap p{font-size:15px;line-height:2.05;color:#ddd0bd;margin-bottom:8px}
+.chap b{color:#fff;font-weight:600}
+.chap ul{list-style:none;margin:4px 0 0}
+.chap li{position:relative;padding-right:18px;margin-bottom:10px;font-size:15px;line-height:1.95;color:#c9bca8}
+.chap li:before{content:'\2022';position:absolute;right:0;color:#9fd8a0}
+.qa:last-child{margin-bottom:0}
+.q{font-size:15.5px;font-weight:600;margin-bottom:6px;line-height:1.8}
+.a{font-size:15px;color:#b9aa96;line-height:2}
+.a span{color:#6f6558;font-size:13px}
+.note{margin-top:34px;color:#7d7263;font-size:13px;line-height:1.9}
+.wait{background:#1b1f2b;border:1px dashed #3a4a63;border-radius:14px;padding:20px;color:#b9aa96;
+font-size:15.5px;line-height:2}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}}
+.card2{background:#16233a;border:1px solid #26374f;border-radius:14px;padding:18px;text-decoration:none;
+display:block;transition:border-color .15s,background .15s}
+.card2:hover{border-color:#96394f;background:#1b2a45}
+.card2 .num{width:34px;height:34px;border-radius:50%;background:#96394f;display:flex;align-items:center;
+justify-content:center;font-weight:700;font-size:15px;margin-bottom:12px}
+.card2 b{display:block;font-size:18px;margin-bottom:3px}
+.card2 i{font-style:normal;color:#8d8172;font-size:13px;direction:ltr;display:block}
+.card2 .st{margin-top:12px;font-size:12.5px;color:#c3b4a0}
+.card2.soon{opacity:.72}
+.card2.soon .num{background:#3a4a63}
+.badge{display:inline-block;background:#1f3b2e;color:#8fd6a8;border-radius:6px;padding:2px 8px;font-size:11.5px}
+.badge.w{background:#3a3325;color:#e0c58a}
+</style>
+</head>
+<body><div class="wrap">
+<a class="back" href="index.html">&larr; كل المواد</a>
+<h1>الشبكات</h1>
+<p class="en">Computer Networks</p>
+<p class="lead">المادة عملية على Packet Tracer: أربع تاسكات بتتسلّم كملفات .pka، وكل الشغل من الـ CLI.</p>
+
+<div class="sec">
+<div class="sech"><span class="n">١</span><h2>المطلوب في المادة</h2></div>
+<p class="secsub">العملي كله على Packet Tracer، والشغل كله من الـ CLI.</p>
+<div class="card"><ul class="req"><li>العملي <b>Packet Tracer</b>: كل تاسك ملف <b>.pka</b> بتفتحه في البرنامج، بتعمل اللي مطلوب جواه، وبتسلّم الملف نفسه.</li><li><b>أربع تاسكات</b>: <span dir="ltr" style="display:inline-block">names.pka</span> و <span dir="ltr" style="display:inline-block">access.pka</span> و <span dir="ltr" style="display:inline-block">2.5.5 Configure Initial Switch Settings</span> و <span dir="ltr" style="display:inline-block">interfaces.pka</span>.</li><li>كل الإعداد من الـ <b>CLI</b> بأوامر Cisco IOS — مفيش واجهة رسومية.</li><li>الأساسيات اللي كل تاسك بيدور عليها: <b>اسم الجهاز</b>، و<b>كلمات السر</b>، و<b>البانر</b>، و<b>عنوان IP على الواجهة</b>، و<b>no shutdown</b>، و<b>حفظ الإعداد</b>.</li><li>المناقشة: بتشرح الأوامر اللي كتبتها وليه كل أمر، وإزاي تتأكد إن الإعداد شغال بأوامر الـ <b>show</b>.</li></ul></div>
+</div>
+
+<div class="sec">
+<div class="sech"><span class="n">٢</span><h2>اللي هنسلمه</h2></div>
+<p class="secsub">الحاجات اللي احنا عملناها بإيدينا وبنسلّمها فعلاً — كل واحدة وشرحها تحتها.</p>
+<div class="del"><span class="di">&#9634;</span><span class="dt"><b>names.pka</b><i>تاسك الأسماء: اسم كل جهاز (hostname)، وكلمات السر (privileged و console و vty)، والبـانر، وحفظ الإعداد.</i></span><span class="dg">Packet Tracer</span></div>
+<div class="del"><span class="di">&#9634;</span><span class="dt"><b>access.pka</b><i>تاسك الوصول للجهاز: الدخول على الـ console، والدخول عن بعد على الـ vty، والتحقق إن كل جهاز بيتدخل عليه بالكلمة الصح بس.</i></span><span class="dg">Packet Tracer</span></div>
+<div class="del"><span class="di">&#9634;</span><span class="dt"><b>2.5.5 Configure Initial Switch Settings.pka</b><i>إعداد السويتش أول مرة: hostname، وكلمات السر، وبانر، وعنوان إدارة على <span dir="ltr" style="display:inline-block">interface vlan 1</span>، و <span dir="ltr" style="display:inline-block">ip default-gateway</span>، وحفظ.</i></span><span class="dg">Packet Tracer</span></div>
+<div class="del"><span class="di">&#9634;</span><span class="dt"><b>interfaces.pka</b><i>عناوين الـ IP على واجهات الراوتر: <span dir="ltr" style="display:inline-block">ip address</span> و <span dir="ltr" style="display:inline-block">no shutdown</span> لكل واجهة، و <span dir="ltr" style="display:inline-block">clock rate</span> على طرف الـ DCE في وصلات الـ Serial، والتحقق بالـ ping.</i></span><span class="dg">Packet Tracer</span></div>
+<a class="del" href="networks/pt-commands.txt" target="_blank" rel="noopener"><span class="di">{ }</span><span class="dt"><b>pt-commands.txt</b><i>ورقة أوامر العملي: كل الأوامر اللي بتتكتب في الأربع تاسكات بالترتيب، مع أوامر التحقق، وكل أمر وتحته هو بيعمل إيه. دي اللي تفتحها وانت شغال في البرنامج.</i></span><span class="dg">أوامر</span></a>
+<div class="chap">
+<h4>قبل ما تسلّم — تشيك ليست</h4>
+<p class="cn">امشي عليها في كل ملف قبل التسليم.</p>
+<ul>
+<li>اسم كل جهاز مظبوط، وكلمة سر الدخول لوضع الـ privileged متظبطة بـ <span dir="ltr" style="display:inline-block">enable secret</span>.</li>
+<li>الـ console والـ vty عليهم <span dir="ltr" style="display:inline-block">password</span> و <span dir="ltr" style="display:inline-block">login</span>.</li>
+<li>البانر مكتوب بالعلامة الصح في الأول والآخر.</li>
+<li>كل واجهة ليها عنوان و <span dir="ltr" style="display:inline-block">no shutdown</span>، وكل وصلة Serial عليها <span dir="ltr" style="display:inline-block">clock rate</span> من طرف الـ DCE.</li>
+<li>الإعداد محفوظ بـ <span dir="ltr" style="display:inline-block">copy running-config startup-config</span>.</li>
+<li><span dir="ltr" style="display:inline-block">show ip interface brief</span> كل الواجهات المطلوبة <b>up / up</b>.</li>
+<li>الـ ping بين الأجهزة شغال، ولو مش شغال تعرف السبب.</li>
+</ul>
+</div>
+</div>
+
+<div class="sec">
+<p class="subhead">شرح الكود بالفيديو — للمراجعة، مش حاجة بنسلّمها</p>
+<a class="del" href="https://hffcccbugv-arch.github.io/qatma/videos/networks/2-networks-explainer.mp4" target="_blank" rel="noopener"><span class="di">&#9654;</span><span class="dt"><b>عملي الشبكات كامل</b><i>التاسكات الأربعة أمر أمر: الاسم وكلمات السر، والوصول، والسويتش، والواجهات — <span class="vdur">الفيديو</span></i></span><span class="dg">فيديو</span></a>
+<div class="sech"><span class="n">٣</span><h2>التقسيم / انت مسؤول عن إيه</h2></div>
+<p class="secsub">التاسكات دي فردية.</p>
+<div class="own"><h4>كل واحد بيسلّم ملفاته الأربعة بنفسه.</h4><ul><li>اللي هتتسأل فيه هو <b>الأوامر اللي انت كتبتها</b>، وليه كتبتها.</li><li>مش مطلوب تحفظ كل أمر — مطلوب تعرف تفتح الـ CLI وتعمل التاسك وتتأكد إنه شغال.</li><li>لو التيم بيشتغل مع بعض: واحد يمسك الأسماء وكلمات السر، وواحد الواجهات والـ IP، بس كل واحد لازم يبقى عارف يعمل الاتنين.</li></ul></div>
+</div>
+
+<div class="sec">
+<div class="sech"><span class="n">٤</span><h2>أسئلة المناقشة</h2></div>
+<p class="secsub">دي اللي متوقع تتسأل فيها، وكل سؤال تحته إجابة تقدر تقولها بصوتك.</p>
+<div class="qa"><div class="q">إيه الفرق بين enable password و enable secret؟</div><div class="a"><span>تقولها كده: </span>الاتنين كلمة سر الدخول لوضع الـ privileged. enable password بتتخزن مكشوفة وبتظهر زي ما هي في show running-config، و enable secret بتتخزن مشفّرة. لو الاتنين موجودين، الـ secret هي اللي بتشتغل.</div></div>
+<div class="qa"><div class="q">service password-encryption بتعمل إيه؟</div><div class="a"><span>تقولها كده: </span>بتشفّر كلمات السر المكشوفة اللي في ملف الإعداد، زي console و vty و enable password، عشان اللي يقرا الملف مايشوفهاش. الـ enable secret مشفّرة أصلاً.</div></div>
+<div class="qa"><div class="q">إيه فايدة no shutdown؟</div><div class="a"><span>تقولها كده: </span>الواجهة بتتعمل وهي مقفولة، والـ no shutdown بيفتحها (admin up). لو نسيتها الواجهة تفضل down ومفيش ping هيشتغل حتى لو العنوان صح.</div></div>
+<div class="qa"><div class="q">clock rate بتتحط إمتى ولية؟</div><div class="a"><span>تقولها كده: </span>في وصلات الـ Serial بس، وعلى الطرف اللي هو DCE، لأن هو اللي بيحدد سرعة الساعة للطرف التاني DTE. لو حطيتها على الطرف الغلط أو نسيتها، الوصلة ما بتشتغلش.</div></div>
+<div class="qa"><div class="q">إيه الفرق بين الراوتر والسويتش؟</div><div class="a"><span>تقولها كده: </span>السويتش بيوصل أجهزة في نفس الشبكة وبيفهم الـ MAC addresses. الراوتر بيوصل شبكات مختلفة ببعض وبيفهم الـ IP وبياخد قرار التوجيه.</div></div>
+<div class="qa"><div class="q">إزاي بتحط عنوان IP على سويتش؟</div><div class="a"><span>تقولها كده: </span>مش على البورتات، على interface vlan 1: أدخل interface vlan 1 وأكتب ip address و no shutdown، ولو هتدخل عليه من شبكة تانية أحط ip default-gateway.</div></div>
+<div class="qa"><div class="q">إيه فايدة copy running-config startup-config؟</div><div class="a"><span>تقولها كده: </span>بتنقل الإعدادات من الـ RAM للـ NVRAM، فتفضل موجودة بعد ما الجهاز يتقفل أو يتعمل له reload. من غيرها كل الإعداد بيروح.</div></div>
+<div class="qa"><div class="q">show ip interface brief بتقولك إيه؟</div><div class="a"><span>تقولها كده: </span>جدول بكل واجهة: عنوان الـ IP بتاعها، وحالتها admin up ولا down، وحالة الوصلة up ولا down. بيها أتأكد إن الواجهات مفتوحة ومظبوطة.</div></div>
+<div class="qa"><div class="q">لو الـ ping فشل، بتبدأ منين؟</div><div class="a"><span>تقولها كده: </span>بالترتيب: الواجهة مفتوحة ولا shutdown، والعنوان والـ subnet صح ولا لأ، والجهازين على نفس الشبكة، والـ gateway لو الشبكة مختلفة، وأخيراً الكابل أو الوصلة في Packet Tracer.</div></div>
+<div class="qa"><div class="q">إيه الفرق بين الـ console والـ vty؟</div><div class="a"><span>تقولها كده: </span>الـ console دخول مباشر بكابل على الجهاز نفسه وبيتظبط بـ line console 0. الـ vty دخول عن بعد عن طريق الشبكة (telnet) وبيتظبط بـ line vty 0 4 على الراوتر أو 0 15 على السويتش.</div></div>
+</div>
+
+<p class="note">الملفات اللي على الصفحة دي بتفتح من نفس الموقع.</p>
+</div><script src="../js/video-duration.js" defer></script></body></html>

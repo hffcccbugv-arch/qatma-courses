@@ -1,0 +1,149 @@
+==========================================================
+ ورقة أوامر العملي — Computer Networks
+ كل الأوامر بتتكتب في Packet Tracer بعد ما تفتح الجهاز وتدوس CLI
+==========================================================
+
+ترتيب الدخول والخروج:
+  Router> enable                        الدخول لوضع الـ privileged
+  Router# configure terminal            الدخول لوضع الـ configuration
+  Router(config)# exit                  خروج مستوى واحد
+  Router# end                           خروج على طول لـ privileged
+
+
+----------------------------------------------------------
+ 1) اسم الجهاز (hostname)
+----------------------------------------------------------
+  Router# configure terminal
+  Router(config)# hostname R1
+  R1(config)#
+
+  على السويتش نفس الأمر:
+  Switch(config)# hostname S1
+
+
+----------------------------------------------------------
+ 2) كلمات السر
+----------------------------------------------------------
+  كلمة سر الدخول لوضع الـ privileged (بتتخزن مشفّرة):
+  R1(config)# enable secret class
+
+  أو بصيغة مكشوفة في الملف (بتظهر زي ما هي في show running-config):
+  R1(config)# enable password cisco
+
+  ملاحظة: لو الاتنين موجودين، enable secret هي اللي بتشتغل وبتمنع التانية.
+
+  كلمة سر الـ console:
+  R1(config)# line console 0
+  R1(config-line)# password cisco
+  R1(config-line)# login
+  R1(config-line)# exit
+
+  كلمة سر الدخول عن بعد (Telnet) على الراوتر:
+  R1(config)# line vty 0 4
+  R1(config-line)# password cisco
+  R1(config-line)# login
+  R1(config-line)# exit
+
+  وعلى السويتش عدد الـ vty أكبر، فبتتكتب من 0 لـ 15:
+  S1(config)# line vty 0 15
+  S1(config-line)# password cisco
+  S1(config-line)# login
+  S1(config-line)# exit
+
+  تشفير كل كلمات السر المكشوفة في الملف:
+  R1(config)# service password-encryption
+
+  مسح كلمة سر:
+  R1(config)# no enable secret
+  R1(config)# no enable password
+
+
+----------------------------------------------------------
+ 3) البانر (banner motd)
+----------------------------------------------------------
+  R1(config)# banner motd #Authorized access only#
+
+  علامة # في الأول والآخر هي الفاصل، وأي علامة تانية تنفع،
+  بشرط ما تكونش مكتوبة جوه نص الرسالة.
+
+
+----------------------------------------------------------
+ 4) عنوان IP على راوتر (interfaces)
+----------------------------------------------------------
+  R1(config)# interface g0/0
+  R1(config-if)# ip address 192.168.10.1 255.255.255.0
+  R1(config-if)# no shutdown
+  R1(config-if)# exit
+
+  لو الواجهة Serial والجهاز هو الـ DCE، لازم clock rate:
+  R1(config)# interface s0/0/0
+  R1(config-if)# ip address 10.1.1.1 255.255.255.252
+  R1(config-if)# clock rate 128000
+  R1(config-if)# no shutdown
+  R1(config-if)# exit
+
+  ملاحظة: العناوين اللي فوق أمثلة — خد الأرقام من الملف نفسه (الـ .pka)
+  لأن كل تاسك ليه عناوينه. القاعدة: كل واجهة في شبكة مختلفة،
+  والجهازين اللي على نفس الوصلة لازم يكونوا في نفس الـ subnet.
+
+  تعديل أو مسح عنوان:
+  R1(config-if)# no ip address
+  R1(config-if)# shutdown
+
+
+----------------------------------------------------------
+ 5) عنوان IP على سويتش (interface vlan 1)
+----------------------------------------------------------
+  السويتش ملهوش IP على البورتات، العنوان بيتحط على الـ VLAN 1:
+  S1(config)# interface vlan 1
+  S1(config-if)# ip address 192.168.1.2 255.255.255.0
+  S1(config-if)# no shutdown
+  S1(config-if)# exit
+
+  والـ default gateway للدخول عليه من شبكة تانية:
+  S1(config)# ip default-gateway 192.168.1.1
+
+
+----------------------------------------------------------
+ 6) الحفظ (من غير الحفظ كل حاجة بتضيع لو الجهاز اتقفل)
+----------------------------------------------------------
+  R1# copy running-config startup-config
+  أو الاختصار:
+  R1# write memory
+  أو من جوه الـ configuration:
+  R1(config)# do write
+
+
+----------------------------------------------------------
+ 7) أوامر التحقق — دي اللي بتتسأل عليها
+----------------------------------------------------------
+  show running-config              كل الإعدادات الشغالة دلوقتي
+  show startup-config              الإعدادات المحفوظة
+  show ip interface brief          كل الواجهات وعنوانها وحالتها (up/down)
+  show interfaces                  تفاصيل كل واجهة (سرعة، errors، MAC)
+  show ip route                    جدول التوجيه
+  show vlan brief                  الـ VLANs على السويتش والبورتات بتاعتها
+  show version                     نسخة الـ IOS والذاكرة
+  ping <ip>                        اختبار الوصول لجهاز
+  traceroute <ip>                  المسار اللي الباكيت بيمشيه
+  show mac address-table           MAC addresses اللي السويتش عارفها
+
+
+----------------------------------------------------------
+ 8) إعادة الجهاز لحالة المصنع (لو الملف اتلخبط)
+----------------------------------------------------------
+  R1# erase startup-config
+  R1# reload
+  وبعدين تأكد إنك مش هتمسح الملف الأصلي اللي هتسلّمه.
+
+
+----------------------------------------------------------
+ قواعد بتتسأل في المناقشة
+----------------------------------------------------------
+  - enable password بتظهر مكشوفة في show running-config،
+    و enable secret بتتخزن مشفّرة، ولو الاتنين موجودين الـ secret هي اللي بتشتغل.
+  - no shutdown بتفتح الواجهة (admin up)، و shutdown بتقفلها.
+  - clock rate بتتحط على طرف الـ DCE في وصلة الـ Serial بس،
+    لأن هو اللي بيحدد سرعة الساعة للطرف التاني (DTE).
+  - الراوتر بيوصل شبكات مختلفة ببعض، والسويتش بيوصل أجهزة نفس الشبكة.
+  - الـ IP على السويتش بيتحط على interface vlan 1 (إدارة)، مش على البورتات.

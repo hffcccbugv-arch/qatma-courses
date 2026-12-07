@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هندسة البرمجيات ١ | قطمة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d1727;color:#f4ecdd;font-family:'Cairo',sans-serif;padding:44px 20px 90px;
+background-image:radial-gradient(circle at 20% 0%,#2a3f5f55,transparent 45%)}
+.wrap{max-width:900px;margin:0 auto}
+a{color:inherit}
+h1{font-size:33px;margin-bottom:8px;line-height:1.35}
+.en{color:#8d8172;font-size:15px;direction:ltr;margin-bottom:22px}
+.lead{color:#c3b4a0;font-size:16.5px;line-height:2;margin-bottom:10px}
+.back{display:inline-block;color:#e8c9a0;font-size:14px;text-decoration:none;margin-bottom:26px}
+.back:hover{text-decoration:underline}
+.sec{margin-top:42px}
+.sech{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.sech .n{width:32px;height:32px;border-radius:9px;background:#96394f;display:flex;align-items:center;
+justify-content:center;font-weight:700;font-size:15px;flex:0 0 32px}
+.sech h2{font-size:21px;font-weight:700}
+.secsub{color:#8d8172;font-size:13.5px;margin:0 0 16px 44px}
+.card{background:#111d2f;border:1px solid #22324a;border-radius:14px;padding:18px 20px}
+.req{list-style:none}
+.req li{position:relative;padding-right:22px;margin-bottom:12px;font-size:15.5px;line-height:1.95;color:#ddd0bd}
+.req li:last-child{margin-bottom:0}
+.req li:before{content:'\25C6';position:absolute;right:0;top:2px;color:#96394f;font-size:10px}
+.req b{color:#fff;font-weight:600}
+.subhead{font-size:13.5px;color:#8d8172;margin:22px 0 10px}
+.del{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border:1px solid #22324a;border-radius:12px;
+background:#111d2f;text-decoration:none;margin-bottom:10px;transition:border-color .15s,background .15s}
+a.del:hover{border-color:#96394f;background:#16233a}
+.di{flex:0 0 26px;text-align:center;font-size:14px;padding-top:2px}
+.dt{flex:1}
+.dt b{display:block;font-size:15.5px;margin-bottom:4px;line-height:1.7}
+.dt i{font-style:normal;color:#9c8f7e;font-size:14px;line-height:1.85;display:block}
+.dg{color:#8d8172;font-size:11.5px;border:1px solid #2a3a52;border-radius:6px;padding:2px 7px;
+white-space:nowrap;flex:0 0 auto;margin-top:3px}
+.who{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #1b2942;font-size:15px}
+.who:last-child{border-bottom:0}
+.who .nm{flex:1}
+.who .files{color:#9c8f7e;font-size:13px;direction:ltr;text-align:left}
+.who.me{background:#1a2a1f;border-radius:9px;padding:11px 12px;border:1px solid #2c4a35;margin:4px -12px}
+.who.me .nm b{color:#9fd8a0}
+.own{background:linear-gradient(180deg,#152a1e,#111d2f);border:1px solid #2c4a35;border-radius:14px;padding:20px;margin-top:16px}
+.own h4{font-size:16.5px;margin-bottom:10px;color:#9fd8a0}
+.own ul{list-style:none;margin-top:6px}
+.own li{position:relative;padding-right:20px;margin-bottom:9px;font-size:15px;line-height:1.9;color:#c9bca8}
+.own li:before{content:'\2190';position:absolute;right:0;color:#9fd8a0}
+.qa{border-right:3px solid #96394f;padding-right:14px;margin-bottom:20px}
+.chap{background:#111d2f;border:1px solid #2c4a35;border-radius:14px;padding:20px 22px;margin-top:16px}
+.chap h4{font-size:17px;color:#9fd8a0;margin-bottom:4px}
+.chap .cn{color:#8d8172;font-size:13px;margin-bottom:16px}
+.chap h5{font-size:15px;color:#e8c9a0;margin:18px 0 8px}
+.chap p{font-size:15px;line-height:2.05;color:#ddd0bd;margin-bottom:8px}
+.chap b{color:#fff;font-weight:600}
+.chap ul{list-style:none;margin:4px 0 0}
+.chap li{position:relative;padding-right:18px;margin-bottom:10px;font-size:15px;line-height:1.95;color:#c9bca8}
+.chap li:before{content:'\2022';position:absolute;right:0;color:#9fd8a0}
+.qa:last-child{margin-bottom:0}
+.q{font-size:15.5px;font-weight:600;margin-bottom:6px;line-height:1.8}
+.a{font-size:15px;color:#b9aa96;line-height:2}
+.a span{color:#6f6558;font-size:13px}
+.note{margin-top:34px;color:#7d7263;font-size:13px;line-height:1.9}
+.wait{background:#1b1f2b;border:1px dashed #3a4a63;border-radius:14px;padding:20px;color:#b9aa96;
+font-size:15.5px;line-height:2}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}}
+.card2{background:#16233a;border:1px solid #26374f;border-radius:14px;padding:18px;text-decoration:none;
+display:block;transition:border-color .15s,background .15s}
+.card2:hover{border-color:#96394f;background:#1b2a45}
+.card2 .num{width:34px;height:34px;border-radius:50%;background:#96394f;display:flex;align-items:center;
+justify-content:center;font-weight:700;font-size:15px;margin-bottom:12px}
+.card2 b{display:block;font-size:18px;margin-bottom:3px}
+.card2 i{font-style:normal;color:#8d8172;font-size:13px;direction:ltr;display:block}
+.card2 .st{margin-top:12px;font-size:12.5px;color:#c3b4a0}
+.card2.soon{opacity:.72}
+.card2.soon .num{background:#3a4a63}
+.badge{display:inline-block;background:#1f3b2e;color:#8fd6a8;border-radius:6px;padding:2px 8px;font-size:11.5px}
+.badge.w{background:#3a3325;color:#e0c58a}
+</style>
+</head>
+<body><div class="wrap">
+<a class="back" href="index.html">&larr; كل المواد</a>
+<h1>هندسة البرمجيات ١</h1>
+<p class="en">Software Engineering 1</p>
+<p class="lead">المادة نظرية، والعملي ملف واحد فيه ١٣ Task وكل واحد مسؤول عن شابتر.</p>
+<div class="sec">
+<div class="sech"><span class="n">١</span><h2>المطلوب في المادة</h2></div>
+<p class="secsub">كلام الدكتور بالمعنى.</p>
+<div class="card"><ul class="req"><li>التيم <b>بحد أقصى ٧</b> أفراد.</li><li>نعمل الـ<b>١٣ Task</b> كلهم في ملف واحد، وكل Task فيها Instructions نمشي عليها ونعمل المطلوب بالظبط.</li><li>فيه حاجات بتتعمل على <b>Jira</b> و<b>Trello</b>، نعملها زي ما مكتوب في التاسكات.</li><li>الملف بيتسلّم يوم العملي، ونسيب في آخره مكان نكتب فيه أسماء أفراد التيم.</li><li>المناقشة: نقسم الشباتر بين التيم، وكل واحد يبقى مسؤول عن الشابتر بتاعه — لو التيم ٧ أفراد كل واحد يمسك Chapter.</li><li>الدكتورة بتسأل كل واحد في شابتره، وعن اللي عمله واختاره ليه (مثلاً: لو اخترتوا <b>Generic</b> مش <b>Customized</b>، ليه؟)، وبعدها سؤال شفوي من نفس الشابتر مش من شابتر تاني.</li></ul></div>
+</div>
+
+<div class="sec">
+<div class="sech"><span class="n">٢</span><h2>اللي هنسلمه</h2></div>
+<p class="secsub">الحاجات اللي احنا عملناها بإيدينا وبنسلّمها فعلاً — كل واحدة وشرحها تحتها.</p>
+<a class="del" href="https://hffcccbugv-arch.github.io/qatma/courses/se/qatma-se1-tasks.pdf" target="_blank" rel="noopener"><span class="di">&#9636;</span><span class="dt"><b>ملف الـ ١٣ Task النهائي</b><i>ده اللي بيتسلّم يوم العملي: الـ ١٣ تاسك كلهم في ملف واحد، وأسماء التيم في الآخر.</i></span><span class="dg">PDF</span></a>
+<a class="del" href="https://hffcccbugv-arch.github.io/qatma/courses/se/qatma-se1-slides.pdf" target="_blank" rel="noopener"><span class="di">&#9636;</span><span class="dt"><b>سلايدات العرض</b><i>العرض اللي بيشرح الشغل باختصار — لو الدكتور طلبت عرض في العملي.</i></span><span class="dg">PDF</span></a>
+<a class="del" href="https://drive.google.com/file/d/1sg5QhAnZVqi4POsMNkATTb1bnHEfBZkm/view" target="_blank" rel="noopener"><span class="di">&#9636;</span><span class="dt"><b>الـ Tasks الأصلية من الدكتور</b><i>الملف اللي نزل فيه تعليمات كل Task. مش بنسلّمه — ده المرجع لو حد سأل عن المطلوب بالظبط.</i></span><span class="dg">مرجع</span></a><p class="subhead">شرح الكود بالفيديو — للمراجعة، مش حاجة بنسلّمها</p><a class="del" href="https://hffcccbugv-arch.github.io/qatma/videos/se/explainer.mp4" target="_blank" rel="noopener"><span class="di">&#9654;</span><span class="dt"><b>مشروع هندسة البرمجيات كامل</b><i>الـ ١٣ Task واحد واحد، وليه كل قرار اتاخد كده — 28.0 دقيقة</i></span><span class="dg">فيديو</span></a>
+</div>
+
+<div class="sec">
+<div class="sech"><span class="n">٣</span><h2>التقسيم / انت مسؤول عن إيه</h2></div>
+<p class="secsub">التيم ٤ أفراد، والـ ١٣ Task اتقسمت كده. وشابتر مازن هو <b>Task 4</b> — Process Methodology Selection.</p>
+<div class="card">
+<div class="who"><span class="nm"><b>يوسف بغدادي</b></span><span class="files">Task 1 · 5 · 7</span></div>
+<div class="who"><span class="nm"><b>يوسف حسانين</b></span><span class="files">Task 2 · 8 · 11</span></div>
+<div class="who"><span class="nm"><b>يوسف أ</b></span><span class="files">Task 3 · 9 · 10</span></div>
+<div class="who me"><span class="nm"><b>مازن</b></span><span class="files">Task 4 · 12 · 13</span></div>
+<div class="who"><span class="nm"><b>الكل</b></span><span class="files">Task 6 + المراجعة النهائية</span></div>
+</div>
+<div class="own"><h4>انت ماسك <b>Task 4</b> (وده <b>شابترك</b> في المناقشة) و<b>Task 12</b> و<b>Task 13</b>، وشاركت في <b>Task 6</b> والمراجعة النهائية.</h4><ul><li><b>Task 4 — Process Methodology Selection</b>: شابترك. Agile وليه، والمخاطر الأربعة وحلولها، وإزاي الـ sprint بيمشي (الشرح كامل تحت).</li><li><b>Task 12 — Dynamic Testing</b>: الأربع مستويات (unit, integration, system, acceptance) وإزاي الـ test cases بتتنفّذ عليهم.</li><li><b>Task 13 — Identifying Testing Types</b>: functional و non-functional، و black-box و white-box، وفين كل نوع بيتطبق في قطمة.</li><li><b>Task 6 — Scrum</b>: مشترك بين الكل، والمراجعة النهائية للملف قبل التسليم.</li></ul></div>
+<div class="chap">
+<h4>شابترك: Task 4 &mdash; Process Methodology Selection</h4>
+<p class="cn">ده اللي هتقوله في المناقشة عن شابترك. اقراه مرة واحدة قبل العملي.</p>
+
+<h5>ليه Agile مش Waterfall في قطمة</h5>
+<p>قطمة مطعم، والمطعم بيتغيّر أسرع من أي خطة: المنيو بيتغيّر مع الموسم ومع اللي المورد بيجيبه، والأسعار بتتحرك، والعروض بتتقرر قبلها بأيام، وطرق الدفع نفسها بتتغيّر في سنة. لو ثبّتنا المتطلبات من الأول (Waterfall) هنطلع نظام بيوصف المطعم يوم ما وقّعنا الورق، مش يوم ما النظام هينزل.</p>
+<p>Agile بيقسم الشغل sprints كل واحد أسبوعين، وكل sprint بيطلع حتة شغالة صاحب المطعم يفتحها ويجربها: الأول المنيو والأقسام، بعدين الأوردر، بعدين شاشة المطبخ، بعدين التقارير. وأي تغيير جديد يخش الـ sprint اللي بعده بتكلفة صغيرة.</p>
+<p><b>وليه Waterfall مش مناسب:</b> Waterfall بينفع لو المتطلبات ثابتة ومفهومة ومش هتتغير &mdash; وتلاتتهم مش موجودين هنا. صاحب المطعم بيغيّر رأيه أول ما يشوف شاشة، والعمال بيكتشفوا إنهم محتاجين حالة أوردر تانية، وأسئلة زي «إزاي نعرض صنف خلص» محدش يعرف يجاوبها على الورق. في Waterfall الاكتشاف ده بييجي بعد ما التصميم اتوافق عليه، والتغيير بيبقى إعادة كتابة. في Agile بييجي في الـ sprint review والتغيير رخيص.</p>
+
+<h5>المخاطر الأربعة وإزاي بنتحكم فيها</h5>
+<ul>
+<li><b>Scope creep</b> &mdash; كل فكرة جديدة بتبان رخيصة. التحكم: backlog واحد مرتبه صاحب المطعم، والـ sprint بيتقفل أول ما يبدأ، وأي فكرة جديدة تروح للـ backlog مش للـ sprint اللي شغال.</li>
+<li><b>توثيق ضعيف</b> &mdash; فرق Agile بتنسى تكتب. التحكم: كل sprint فيه note قصير بالمتطلبات وtest cases اللي اتبنت، وTrello هو السجل للي اتوافق عليه وامتى.</li>
+<li><b>الاعتماد على توفر العميل</b> &mdash; Agile محتاج صاحب المطعم في الـ review. التحكم: review ثابت ٣٠ دقيقة في آخر كل sprint، وبديل محدد (مدير الفرع) لو مش موجود.</li>
+<li><b>صعوبة توقع تاريخ النهاية</b> &mdash; التحكم: بنحسب الـ velocity من أول sprintين ونخطط باقي الشغل على أساسه، مش على تخمين من الأول.</li>
+</ul>
+
+<h5>الـ sprint بيمشي إزاي عملياً</h5>
+<p>sprint أسبوعين: <b>sprint planning</b> في الأول، <b>daily stand-up</b> قصير كل يوم، <b>sprint review</b> مع صاحب المطعم في الآخر، و<b>retrospective</b> بعدها. الـ backlog على <b>Trello</b>، وكل كارت عليه اسم صاحبه وchecklist، عشان تقسيم الشغل يبان للتيم كله في أي وقت. والـ <b>Definition of Done</b> للكارت: اتعمل، وراجعه عضو تاني، واتنفّذ عليه الـ test case بتاعه.</p>
+</div>
+</div>
+
+<div class="sec">
+<div class="sech"><span class="n">٤</span><h2>أسئلة المناقشة</h2></div>
+<p class="secsub">دي اللي متوقع تتسأل فيها، وكل سؤال تحته إجابة تقدر تقولها بصوتك.</p>
+<div class="qa"><div class="q">ليه Agile مش Waterfall؟</div><div class="a"><span>تقولها كده: </span>لأن المطعم بيتغير بسرعة: المنيو والأسعار والعروض. Waterfall بيثبّت المتطلبات من الأول وده مش مناسب هنا. Agile بيقسم الشغل sprints كل واحد أسبوعين، وكل sprint بيطلع حاجة شغالة صاحب المطعم يشوفها ويعلّق عليها.</div></div>
+<div class="qa"><div class="q">إيه مخاطر Agile وإزاي حليتوها؟</div><div class="a"><span>تقولها كده: </span>أربع حاجات: scope creep — بنحلها بـ backlog مرتب والـ sprint بيتقفل أول ما يبدأ. ضعف التوثيق — كل sprint فيه note قصير وtest cases. الاعتماد على العميل — review ثابت ٣٠ دقيقة وفي بديل لو مش موجود. صعوبة توقع التاريخ — بنحسب الـ velocity من أول sprintين.</div></div>
+<div class="qa"><div class="q">الـ sprint بيمشي إزاي عندكم، وإيه الـ Definition of Done؟</div><div class="a"><span>تقولها كده: </span>sprint أسبوعين: planning في الأول، daily stand-up قصير، review مع صاحب المطعم، وretrospective في الآخر. الـ backlog على Trello وكل كارت عليه اسم صاحبه وchecklist. والكارت خلص لما يبقى اتعمل، وراجعه عضو تاني، واتنفّذ عليه الـ test case بتاعه.</div></div>
+<div class="qa"><div class="q">يعني إيه Dynamic Testing؟</div><div class="a"><span>تقولها كده: </span>إننا نشغّل النظام ببيانات حقيقية على أربع مستويات: unit للدوال، integration لترابط الأجزاء، system للنظام كله، وacceptance مع صاحب المطعم.</div></div>
+<div class="qa"><div class="q">إيه الفرق بين black-box و white-box؟</div><div class="a"><span>تقولها كده: </span>black-box: بندخل من الشاشة ونقارن النتيجة بالمتوقع من غير ما نبص على الكود. white-box: بنختبر الدوال نفسها وكل branch فيها.</div></div>
+<div class="qa"><div class="q">لو سألتك انت عملت إيه في التيم؟</div><div class="a"><span>تقولها كده: </span>أنا ماسك Task 4 و12 و13: اختيار الـ process وليه، والـ dynamic testing بمستوياته، وأنواع الـ testing وفين كل نوع بيتطبق. وشاركت في Task 6 بتاع Scrum والمراجعة النهائية للملف.</div></div>
+</div>
+
+<p class="note">اللينكات بتفتح في تاب جديد: ملفات المشروع على نفس الموقع، والباقي على Google Drive.</p>
+</div><script src="../js/video-duration.js" defer></script>
+</body></html>

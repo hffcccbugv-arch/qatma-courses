@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قواعد البيانات | قطمة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d1727;color:#f4ecdd;font-family:'Cairo',sans-serif;padding:44px 20px 90px;
+background-image:radial-gradient(circle at 20% 0%,#2a3f5f55,transparent 45%)}
+.wrap{max-width:900px;margin:0 auto}
+a{color:inherit}
+h1{font-size:33px;margin-bottom:8px;line-height:1.35}
+.en{color:#8d8172;font-size:15px;direction:ltr;margin-bottom:22px}
+.lead{color:#c3b4a0;font-size:16.5px;line-height:2;margin-bottom:10px}
+.back{display:inline-block;color:#e8c9a0;font-size:14px;text-decoration:none;margin-bottom:26px}
+.back:hover{text-decoration:underline}
+.sec{margin-top:42px}
+.sech{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.sech .n{width:32px;height:32px;border-radius:9px;background:#96394f;display:flex;align-items:center;
+justify-content:center;font-weight:700;font-size:15px;flex:0 0 32px}
+.sech h2{font-size:21px;font-weight:700}
+.secsub{color:#8d8172;font-size:13.5px;margin:0 0 16px 44px}
+.card{background:#111d2f;border:1px solid #22324a;border-radius:14px;padding:18px 20px}
+.req{list-style:none}
+.req li{position:relative;padding-right:22px;margin-bottom:12px;font-size:15.5px;line-height:1.95;color:#ddd0bd}
+.req li:last-child{margin-bottom:0}
+.req li:before{content:'\25C6';position:absolute;right:0;top:2px;color:#96394f;font-size:10px}
+.req b{color:#fff;font-weight:600}
+.subhead{font-size:13.5px;color:#8d8172;margin:22px 0 10px}
+.del{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border:1px solid #22324a;border-radius:12px;
+background:#111d2f;text-decoration:none;margin-bottom:10px;transition:border-color .15s,background .15s}
+a.del:hover{border-color:#96394f;background:#16233a}
+.di{flex:0 0 26px;text-align:center;font-size:14px;padding-top:2px}
+.dt{flex:1}
+.dt b{display:block;font-size:15.5px;margin-bottom:4px;line-height:1.7}
+.dt i{font-style:normal;color:#9c8f7e;font-size:14px;line-height:1.85;display:block}
+.dg{color:#8d8172;font-size:11.5px;border:1px solid #2a3a52;border-radius:6px;padding:2px 7px;
+white-space:nowrap;flex:0 0 auto;margin-top:3px}
+.who{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #1b2942;font-size:15px}
+.who:last-child{border-bottom:0}
+.who .nm{flex:1}
+.who .files{color:#9c8f7e;font-size:13px;direction:ltr;text-align:left}
+.who.me{background:#1a2a1f;border-radius:9px;padding:11px 12px;border:1px solid #2c4a35;margin:4px -12px}
+.who.me .nm b{color:#9fd8a0}
+.own{background:linear-gradient(180deg,#152a1e,#111d2f);border:1px solid #2c4a35;border-radius:14px;padding:20px;margin-top:16px}
+.own h4{font-size:16.5px;margin-bottom:10px;color:#9fd8a0}
+.own ul{list-style:none;margin-top:6px}
+.own li{position:relative;padding-right:20px;margin-bottom:9px;font-size:15px;line-height:1.9;color:#c9bca8}
+.own li:before{content:'\2190';position:absolute;right:0;color:#9fd8a0}
+.qa{border-right:3px solid #96394f;padding-right:14px;margin-bottom:20px}
+.chap{background:#111d2f;border:1px solid #2c4a35;border-radius:14px;padding:20px 22px;margin-top:16px}
+.chap h4{font-size:17px;color:#9fd8a0;margin-bottom:4px}
+.chap .cn{color:#8d8172;font-size:13px;margin-bottom:16px}
+.chap h5{font-size:15px;color:#e8c9a0;margin:18px 0 8px}
+.chap p{font-size:15px;line-height:2.05;color:#ddd0bd;margin-bottom:8px}
+.chap b{color:#fff;font-weight:600}
+.chap ul{list-style:none;margin:4px 0 0}
+.chap li{position:relative;padding-right:18px;margin-bottom:10px;font-size:15px;line-height:1.95;color:#c9bca8}
+.chap li:before{content:'\2022';position:absolute;right:0;color:#9fd8a0}
+.qa:last-child{margin-bottom:0}
+.q{font-size:15.5px;font-weight:600;margin-bottom:6px;line-height:1.8}
+.a{font-size:15px;color:#b9aa96;line-height:2}
+.a span{color:#6f6558;font-size:13px}
+.note{margin-top:34px;color:#7d7263;font-size:13px;line-height:1.9}
+.wait{background:#1b1f2b;border:1px dashed #3a4a63;border-radius:14px;padding:20px;color:#b9aa96;
+font-size:15.5px;line-height:2}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}}
+.card2{background:#16233a;border:1px solid #26374f;border-radius:14px;padding:18px;text-decoration:none;
+display:block;transition:border-color .15s,background .15s}
+.card2:hover{border-color:#96394f;background:#1b2a45}
+.card2 .num{width:34px;height:34px;border-radius:50%;background:#96394f;display:flex;align-items:center;
+justify-content:center;font-weight:700;font-size:15px;margin-bottom:12px}
+.card2 b{display:block;font-size:18px;margin-bottom:3px}
+.card2 i{font-style:normal;color:#8d8172;font-size:13px;direction:ltr;display:block}
+.card2 .st{margin-top:12px;font-size:12.5px;color:#c3b4a0}
+.card2.soon{opacity:.72}
+.card2.soon .num{background:#3a4a63}
+.badge{display:inline-block;background:#1f3b2e;color:#8fd6a8;border-radius:6px;padding:2px 8px;font-size:11.5px}
+.badge.w{background:#3a3325;color:#e0c58a}
+</style>
+</head>
+<body><div class="wrap">
+<a class="back" href="index.html">&larr; كل المواد</a>
+<h1>قواعد البيانات</h1>
+<p class="en">Database Systems</p>
+<p class="lead">من الـ ERD للـ normalization للـ SQL. العملي database كاملة بتتسلّم يوم العملي.</p>
+<div class="sec">
+<div class="sech"><span class="n">١</span><h2>المطلوب في المادة</h2></div>
+<p class="secsub">كلام الدكتور بالمعنى.</p>
+<div class="card"><ul class="req"><li>التيم من <b>٧</b> لـ<b>١٠</b> أفراد.</li><li>نعمل <b>Database Schema</b> عن أي فكرة، مثلاً مستشفى أو مكتبة.</li><li>الخطوات: نختار الفكرة، نقسمها لـ<b>Tables</b>، نحدد الـ<b>Columns</b> ونسميها، نملى كل Table ببيانات (١٠ Rows على الأقل في كل جدول)، نطبق عليها كل الحاجات اللي أخدناها، ونعمل <b>ERD</b> يوضح الجداول والعلاقات.</li><li>التسليم: الـ ERD تتطبع وتتسلّم يوم العملي.</li><li>المناقشة: نشرح المشروع، وبعدها ممكن الدكتور تطلب تعديلات بنفسنا — نمسح Column أو نغيّر اسمه أو نعمل أي حاجة من اللي أخدناها.</li></ul></div>
+</div>
+
+<div class="sec">
+<div class="sech"><span class="n">٢</span><h2>اللي هنسلمه</h2></div>
+<p class="secsub">الحاجات اللي احنا عملناها بإيدينا وبنسلّمها فعلاً — كل واحدة وشرحها تحتها.</p>
+<a class="del" href="https://hffcccbugv-arch.github.io/qatma/courses/db/qatma-db-project.pdf" target="_blank" rel="noopener"><span class="di">&#9636;</span><span class="dt"><b>تقرير المشروع — ١٩ صفحة</b><i>المشروع كامل: الفكرة، الـ ERD، كل جدول وأعمدته، الـ normalization، الاستعلامات، والأوامر اللي الدكتور ممكن يطلبها.</i></span><span class="dg">PDF</span></a>
+<a class="del" href="https://hffcccbugv-arch.github.io/qatma/courses/db/qatma-db-erd.png" target="_blank" rel="noopener"><span class="di">&#9635;</span><span class="dt"><b>الـ ERD</b><i>المخطط اللي هيتطبع ويتسلّم في إيدك يوم العملي: ١٤ جدول و١٥ علاقة في ورقة واحدة.</i></span><span class="dg">صورة</span></a>
+<a class="del" href="db/qatma_db.sql" target="_blank" rel="noopener"><span class="di">{ }</span><span class="dt"><b>qatma_db.sql</b><i>ملف الأوامر اللي بيتنفّذ على Oracle من أوله لآخره: الجداول، البيانات، الاستعلامات، الـ views والـ indexes. ده نفس الملف اللي الفيديو بيشرحه سطر سطر.</i></span><span class="dg">SQL</span></a><p class="subhead">شرح الكود بالفيديو — للمراجعة، مش حاجة بنسلّمها</p><a class="del" href="https://hffcccbugv-arch.github.io/qatma/videos/db/explainer.mp4" target="_blank" rel="noopener"><span class="di">&#9654;</span><span class="dt"><b>مشروع قواعد البيانات كامل</b><i>ملف qatma_db.sql سطر سطر: السطر الحقيقي ورقمه، والجزء اللي بيتشرح مضوّي — 30.6 دقيقة</i></span><span class="dg">فيديو</span></a>
+</div>
+
+<div class="sec">
+<div class="sech"><span class="n">٣</span><h2>التقسيم / انت مسؤول عن إيه</h2></div>
+<p class="secsub">التيم من ٧ لـ ١٠، وده التقسيم — كل واحد مسؤول عن جدولين.</p>
+<div class="own"><h4>التقسيم على ٧ أدوار، وكل واحد مسؤول عن:</h4><ul><li><b>الجدولين بتوعه</b>: كل عمود ونوعه وقيده (PK / FK / UQ / NOT NULL) وليه موجود.</li><li><b>بياناته</b>: ١٠ صفوف على الأقل في كل جدول.</li><li><b>الجزء بتاعه من الـ ERD</b>: يرسم الجدولين، وأي علاقة خارجة من جدول فيه FK هو اللي يرسم الخط ويحدد الطرفين (واحد لمتواحد / متعدد لمتعدد)، والطرف التاني يأكد بس.</li><li><b>المناقشة</b>: يبقى قادر يعدّل على أعمدته بنفسه (يمسح عمود، يغيّر اسمه، يضيف قيد).</li></ul></div>
+<div class="card" style="margin-top:14px">
+<div class="who"><span class="nm"><b>١. الوظائف والموظفين</b> — والموظف بيرجع لنفسه كمدير.</span><span class="files">STAFF_ROLE · EMPLOYEE</span></div>
+<div class="who"><span class="nm"><b>٢. العملاء والتربيزات</b> — ومعاه تجميع الـ ERD وطباعتها.</span><span class="files">CUSTOMER · RESTAURANT_TABLE</span></div>
+<div class="who"><span class="nm"><b>٣. المنيو والأقسام</b></span><span class="files">MENU_ITEM · CATEGORY</span></div>
+<div class="who"><span class="nm"><b>٤. المكونات ووصفة كل صنف</b></span><span class="files">INGREDIENT · ITEM_INGREDIENT</span></div>
+<div class="who"><span class="nm"><b>٥. الموردين وأوردرات التوريد</b></span><span class="files">SUPPLIER · SUPPLY_ORDER</span></div>
+<div class="who"><span class="nm"><b>٦. الأوردرات وتفاصيلها</b> — أكبر جزء، وفيه الـ many-to-many اللي اتفكّت.</span><span class="files">ORDERS · ORDER_ITEM</span></div>
+<div class="who"><span class="nm"><b>٧. الحجوزات والمدفوعات</b></span><span class="files">RESERVATION · PAYMENT</span></div>
+</div>
+<div class="chap" style="margin-top:14px">
+<h4>لو التيم ٨ أو ٩ أو ١٠</h4>
+<p class="cn">فيه تلات أدوار زيادة، بتتوزع على الزيادة في العدد.</p>
+<ul>
+<li><b>الاستعلامات والـ views</b> — يكتب الـ SELECTs اللي في آخر الملف ويتأكد إن نتيجتها صح.</li>
+<li><b>تشغيل ملف الـ SQL والـ normalisation</b> — يشغّل الملف كامل على Oracle، ويتأكد إن التصميم في 3NF ويشرح ليه.</li>
+<li><b>أوامر التعديل والـ transactions</b> — أوامر الـ ALTER اللي في المناقشة، والـ commit و rollback.</li>
+</ul>
+</div>
+<div class="chap">
+<h4>حاجات عن المشروع نفسه</h4>
+<p class="cn">دول جوه الملف، ولو الدكتور سأل عنهم الإجابة واضحة.</p>
+<ul>
+<li>الفكرة: قاعدة بيانات مطعم <b>قطمة</b> — أوردرات في القاعدة وتيك أواي ودليفري، حجوزات، مدفوعات، منيو، ومخزن بمكوناته وموردينه.</li>
+<li><b>١٤ جدول</b> و<b>٧٧ عمود</b> و<b>١٥ علاقة</b>، والتصميم في <b>3NF</b>.</li>
+<li>الملف <b>٥٩٦ سطر</b> على Oracle: الجداول بالقيود، بعدها البيانات (١٩٣ صف)، بعدها الاستعلامات والـ views والـ indexes، وفي الآخر أوامر التعديل اللي في المناقشة.</li>
+<li>الملف بيبدأ بحذف الجداول، فلو حصل غلط تقدر تشغّله تاني من الأول.</li>
+</ul>
+</div>
+</div>
+
+<div class="sec">
+<div class="sech"><span class="n">٤</span><h2>أسئلة المناقشة</h2></div>
+<p class="secsub">دي اللي متوقع تتسأل فيها، وكل سؤال تحته إجابة تقدر تقولها بصوتك.</p>
+<div class="qa"><div class="q">إيه فكرة المشروع؟</div><div class="a"><span>تقولها كده: </span>قاعدة بيانات مطعم قطمة: أوردرات في القاعدة وتيك أواي ودليفري، حجوزات ترابيزات، مدفوعات، منيو بأقسامه، ومخزن بمكوناته وموردينه. القاعدة بتحفظ مين طلب إيه، مين خدمه، اتدفع إزاي، وأنهي ترابيزة محجوزة امتى.</div></div>
+<div class="qa"><div class="q">كام جدول وليه؟</div><div class="a"><span>تقولها كده: </span>١٤ جدول و٧٧ عمود و١٥ علاقة. الأوردرات في النص: الأوردر لعميل أو من غير عميل، بياخده موظف، وممكن يبقى على ترابيزة، وجواه سطور order_item كل سطر بيشاور على صنف بسعر اليوم. والـ many-to-many اتفكّت بجداول في النص زي order_item و item_ingredient.</div></div>
+<div class="qa"><div class="q">إزاي تعرف إن التصميم في 3NF؟</div><div class="a"><span>تقولها كده: </span>كل عمود مش مفتاح بيعتمد على المفتاح كله مش على جزء منه، ومفيش عمود بيعتمد على عمود تاني مش مفتاح. عشان كده اسم القسم مش متكرر في الأصناف، وسعر البيع وقت الأوردر محفوظ في order_item عشان الفاتورة القديمة متتغيّرش لو سعر المنيو اتغيّر.</div></div>
+<div class="qa"><div class="q">ليه Oracle؟</div><div class="a"><span>تقولها كده: </span>المادة شغالة على Oracle، والملف مكتوب Oracle SQL ومتجرب على 11g وطالع، وبيتنفّذ من أوله لآخره في SQL Developer أو SQL*Plus.</div></div>
+<div class="qa"><div class="q">لو الدكتور طلب يضيف عمود في المناقشة؟</div><div class="a"><span>تقولها كده: </span>alter table customer add (birth_date date); والأمر موجود جاهز في الملف، أظهره على الشاشة وأنفّذه.</div></div>
+<div class="qa"><div class="q">ولو طلب يغيّر أو يمسح حاجة؟</div><div class="a"><span>تقولها كده: </span>التغيير: alter table menu_item rename column description to item_note; والمسح: alter table customer drop column birth_date; والقيد: alter table orders add constraint ck_orders_total check (total_amount >= 0); وكله في الملف جاهز.</div></div>
+</div>
+
+<p class="note">اللينكات بتفتح في تاب جديد: ملفات المشروع على نفس الموقع، والباقي على Google Drive.</p>
+</div><script src="../js/video-duration.js" defer></script>
+</body></html>

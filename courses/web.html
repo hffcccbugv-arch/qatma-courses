@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تطوير الويب | قطمة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d1727;color:#f4ecdd;font-family:'Cairo',sans-serif;padding:44px 20px 90px;
+background-image:radial-gradient(circle at 20% 0%,#2a3f5f55,transparent 45%)}
+.wrap{max-width:900px;margin:0 auto}
+a{color:inherit}
+h1{font-size:33px;margin-bottom:8px;line-height:1.35}
+.en{color:#8d8172;font-size:15px;direction:ltr;margin-bottom:22px}
+.lead{color:#c3b4a0;font-size:16.5px;line-height:2;margin-bottom:10px}
+.back{display:inline-block;color:#e8c9a0;font-size:14px;text-decoration:none;margin-bottom:26px}
+.back:hover{text-decoration:underline}
+.sec{margin-top:42px}
+.sech{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.sech .n{width:32px;height:32px;border-radius:9px;background:#96394f;display:flex;align-items:center;
+justify-content:center;font-weight:700;font-size:15px;flex:0 0 32px}
+.sech h2{font-size:21px;font-weight:700}
+.secsub{color:#8d8172;font-size:13.5px;margin:0 0 16px 44px}
+.card{background:#111d2f;border:1px solid #22324a;border-radius:14px;padding:18px 20px}
+.req{list-style:none}
+.req li{position:relative;padding-right:22px;margin-bottom:12px;font-size:15.5px;line-height:1.95;color:#ddd0bd}
+.req li:last-child{margin-bottom:0}
+.req li:before{content:'\25C6';position:absolute;right:0;top:2px;color:#96394f;font-size:10px}
+.req b{color:#fff;font-weight:600}
+.subhead{font-size:13.5px;color:#8d8172;margin:22px 0 10px}
+.del{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border:1px solid #22324a;border-radius:12px;
+background:#111d2f;text-decoration:none;margin-bottom:10px;transition:border-color .15s,background .15s}
+a.del:hover{border-color:#96394f;background:#16233a}
+.di{flex:0 0 26px;text-align:center;font-size:14px;padding-top:2px}
+.dt{flex:1}
+.dt b{display:block;font-size:15.5px;margin-bottom:4px;line-height:1.7}
+.dt i{font-style:normal;color:#9c8f7e;font-size:14px;line-height:1.85;display:block}
+.dg{color:#8d8172;font-size:11.5px;border:1px solid #2a3a52;border-radius:6px;padding:2px 7px;
+white-space:nowrap;flex:0 0 auto;margin-top:3px}
+.who{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #1b2942;font-size:15px}
+.who:last-child{border-bottom:0}
+.who .nm{flex:1}
+.who .files{color:#9c8f7e;font-size:13px;direction:ltr;text-align:left}
+.who.me{background:#1a2a1f;border-radius:9px;padding:11px 12px;border:1px solid #2c4a35;margin:4px -12px}
+.who.me .nm b{color:#9fd8a0}
+.own{background:linear-gradient(180deg,#152a1e,#111d2f);border:1px solid #2c4a35;border-radius:14px;padding:20px;margin-top:16px}
+.own h4{font-size:16.5px;margin-bottom:10px;color:#9fd8a0}
+.own ul{list-style:none;margin-top:6px}
+.own li{position:relative;padding-right:20px;margin-bottom:9px;font-size:15px;line-height:1.9;color:#c9bca8}
+.own li:before{content:'\2190';position:absolute;right:0;color:#9fd8a0}
+.qa{border-right:3px solid #96394f;padding-right:14px;margin-bottom:20px}
+.chap{background:#111d2f;border:1px solid #2c4a35;border-radius:14px;padding:20px 22px;margin-top:16px}
+.chap h4{font-size:17px;color:#9fd8a0;margin-bottom:4px}
+.chap .cn{color:#8d8172;font-size:13px;margin-bottom:16px}
+.chap h5{font-size:15px;color:#e8c9a0;margin:18px 0 8px}
+.chap p{font-size:15px;line-height:2.05;color:#ddd0bd;margin-bottom:8px}
+.chap b{color:#fff;font-weight:600}
+.chap ul{list-style:none;margin:4px 0 0}
+.chap li{position:relative;padding-right:18px;margin-bottom:10px;font-size:15px;line-height:1.95;color:#c9bca8}
+.chap li:before{content:'\2022';position:absolute;right:0;color:#9fd8a0}
+.qa:last-child{margin-bottom:0}
+.q{font-size:15.5px;font-weight:600;margin-bottom:6px;line-height:1.8}
+.a{font-size:15px;color:#b9aa96;line-height:2}
+.a span{color:#6f6558;font-size:13px}
+.note{margin-top:34px;color:#7d7263;font-size:13px;line-height:1.9}
+.wait{background:#1b1f2b;border:1px dashed #3a4a63;border-radius:14px;padding:20px;color:#b9aa96;
+font-size:15.5px;line-height:2}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}}
+.card2{background:#16233a;border:1px solid #26374f;border-radius:14px;padding:18px;text-decoration:none;
+display:block;transition:border-color .15s,background .15s}
+.card2:hover{border-color:#96394f;background:#1b2a45}
+.card2 .num{width:34px;height:34px;border-radius:50%;background:#96394f;display:flex;align-items:center;
+justify-content:center;font-weight:700;font-size:15px;margin-bottom:12px}
+.card2 b{display:block;font-size:18px;margin-bottom:3px}
+.card2 i{font-style:normal;color:#8d8172;font-size:13px;direction:ltr;display:block}
+.card2 .st{margin-top:12px;font-size:12.5px;color:#c3b4a0}
+.card2.soon{opacity:.72}
+.card2.soon .num{background:#3a4a63}
+.badge{display:inline-block;background:#1f3b2e;color:#8fd6a8;border-radius:6px;padding:2px 8px;font-size:11.5px}
+.badge.w{background:#3a3325;color:#e0c58a}
+</style>
+</head>
+<body><div class="wrap">
+<a class="back" href="index.html">&larr; كل المواد</a>
+<h1>تطوير الويب</h1>
+<p class="en">Web Design &amp; Development</p>
+<p class="lead">المادة كلها HTML بعدين CSS بعدين JavaScript، والمشروع موقع كامل بيتقسم صفحة صفحة على التيم.</p>
+<div class="sec">
+<div class="sech"><span class="n">١</span><h2>المطلوب في المادة</h2></div>
+<p class="secsub">كلام الدكتور بالمعنى.</p>
+<div class="card"><ul class="req"><li>التيم من <b>٥</b> لـ<b>١٠</b> أفراد.</li><li>كل واحد في التيم مسؤول عن <b>Web Page</b>، ويعمل الـ <b>HTML</b> والـ <b>CSS</b> والـ <b>JS</b> بتوعها.</li><li>المناقشة: الدكتورة بتسأل كل واحد في الصفحة اللي هو عاملها، والتركيز على الحاجات اللي اتشرحت.</li><li>أي حاجة تانية استخدمناها لازم نبقى فاهمين هي بتعمل إيه وليه حطيناها.</li><li>استخدام <b>AI</b> عادي، بس بشرط تبقى فاهم الكود وتقدر تشرحه.</li></ul></div>
+</div>
+
+<div class="sec">
+<div class="sech"><span class="n">٢</span><h2>اللي هنسلمه</h2></div>
+<p class="secsub">الحاجات اللي احنا عملناها بإيدينا وبنسلّمها فعلاً — كل واحدة وشرحها تحتها.</p>
+<a class="del" href="https://hffcccbugv-arch.github.io/qatma/" target="_blank" rel="noopener"><span class="di">&#9679;</span><span class="dt"><b>موقع «قطمة» — المشروع شغال</b><i>ده المشروع نفسه على النت. يوم العملي افتح الموقع ده قدام الدكتورة، مش ملفات على اللاب.</i></span><span class="dg">موقع</span></a>
+<a class="del" href="https://github.com/hffcccbugv-arch/qatma" target="_blank" rel="noopener"><span class="di">&lt;/&gt;</span><span class="dt"><b>ريبو المشروع على GitHub</b><i>كل كود الموقع في مكان واحد، والـ README في نفس الصفحة بيشرح المشروع وأسماء التيم وكل ملف عمله مين.</i></span><span class="dg">كود</span></a><p class="subhead">شرح الكود بالفيديو — للمراجعة، مش حاجة بنسلّمها</p><a class="del" href="https://hffcccbugv-arch.github.io/qatma/videos/detailed.html#web" target="_blank" rel="noopener"><span class="di">&#9654;</span><span class="dt"><b>شرح الكود بالتفصيل — 6 أجزاء</b><i>فيديو لكل جزء، من أول index.html لآخر css/base.css. الأجزاء الستة — شغّل الجزء بتاع صفحتك.</i></span><span class="dg">فيديو</span></a>
+</div>
+
+<div class="sec">
+<div class="sech"><span class="n">٣</span><h2>التقسيم / انت مسؤول عن إيه</h2></div>
+<p class="secsub">التيم ٦ أفراد، وكل واحد ماسك صفحة كاملة بالـ HTML والـ CSS والـ JS بتاعها — ده اللي الدكتورة طالبته بالظبط.</p>
+<div class="card">
+<div class="who"><span class="nm"><b>يوسف أ</b></span><span class="files">index.html · js/home.js</span></div>
+<div class="who me"><span class="nm"><b>مازن</b></span><span class="files">menu.html · css/menu.css · js/menu.js · css/base.css · css/home.css</span></div>
+<div class="who"><span class="nm"><b>زياد</b></span><span class="files">order.html · css/order.css · js/order.js</span></div>
+<div class="who"><span class="nm"><b>عمر أ</b></span><span class="files">about.html · css/about.css · js/about.js</span></div>
+<div class="who"><span class="nm"><b>يوسف ب + عمر ب</b></span><span class="files">contact.html · css/contact.css · js/contact.js</span></div>
+</div>
+<div class="own"><h4>انت ماسك <b>صفحة المنيو</b> والستايل الأساسي اللي كل الصفحات بتستعمله.</h4><ul><li><b>menu.html</b> — صفحة المنيو كلها: الكروت والأقسام وكل عنصر فيها.</li><li><b>css/menu.css</b> — الستايل الخاص بالمنيو بس.</li><li><b>js/menu.js</b> — الفلترة: لما تدوس على قسم، الصفحة تعرض أصنافه.</li><li><b>css/base.css</b> — المتغيرات والألوان والخطوط والهيدر والفوتير، وده اللي كل الصفحات بتستعمله.</li><li><b>css/home.css</b> — ستايل الرئيسية.</li></ul></div>
+</div>
+
+<div class="sec">
+<div class="sech"><span class="n">٤</span><h2>أسئلة المناقشة</h2></div>
+<p class="secsub">دي اللي متوقع تتسأل فيها، وكل سؤال تحته إجابة تقدر تقولها بصوتك.</p>
+<div class="qa"><div class="q">ليه الستايل مقسوم base.css وملف لكل صفحة؟</div><div class="a"><span>تقولها كده: </span>الـ base.css فيه الألوان والخطوط والهيدر والفوتير، وكل صفحة ليها ملفها فوقه. كده لما أغيّر لون في base.css بيتغيّر في الموقع كله مرة واحدة.</div></div>
+<div class="qa"><div class="q">الفلترة في المنيو شغالة إزاي بالظبط؟</div><div class="a"><span>تقولها كده: </span>كل كارت صنف عليه data-category. لما تدوس على قسم، menu.js بيخفي الكروت اللي مش من القسم ويظهر الباقي، من غير ما الصفحة تعمل reload.</div></div>
+<div class="qa"><div class="q">إيه فايدة الـ CSS variables وليه استخدمتها؟</div><div class="a"><span>تقولها كده: </span>اللون والخط والمسافات مكتوبين مرة واحدة في :root وبستدعيهم بـ var(). عشان أغيّرهم من مكان واحد بدل ما ألف على كل الملفات.</div></div>
+<div class="qa"><div class="q">الصفحة بتظبط على الموبايل إزاي؟</div><div class="a"><span>تقولها كده: </span>media queries: تحت عرض معين بعدّل عدد الأعمدة والمسافات، والمنيو بتتحول لقائمة بتفتح بزر.</div></div>
+<div class="qa"><div class="q">ليه مش مستخدم Bootstrap؟</div><div class="a"><span>تقولها كده: </span>عشان الكود يبقى أبسط وأخف، وكل سطر فيه أقدر أشرحه. والدكتورة قالت أي حاجة نستخدمها لازم نبقى فاهمينها.</div></div>
+</div>
+
+<p class="note">اللينكات بتفتح في تاب جديد: ملفات المشروع على نفس الموقع، والباقي على Google Drive.</p>
+</div><script src="../js/video-duration.js" defer></script>
+</body></html>
