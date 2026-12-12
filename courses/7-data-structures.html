@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هياكل البيانات | قطمة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d1727;color:#f4ecdd;font-family:'Cairo',sans-serif;padding:44px 20px 90px;
+background-image:radial-gradient(circle at 20% 0%,#2a3f5f55,transparent 45%)}
+.wrap{max-width:900px;margin:0 auto}
+a{color:inherit}
+h1{font-size:33px;margin-bottom:8px;line-height:1.35}
+.en{color:#8d8172;font-size:15px;direction:ltr;margin-bottom:22px}
+.lead{color:#c3b4a0;font-size:16.5px;line-height:2;margin-bottom:10px}
+.back{display:inline-block;color:#e8c9a0;font-size:14px;text-decoration:none;margin-bottom:26px}
+.back:hover{text-decoration:underline}
+.sec{margin-top:42px}
+.sech{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.sech .n{width:32px;height:32px;border-radius:9px;background:#96394f;display:flex;align-items:center;
+justify-content:center;font-weight:700;font-size:15px;flex:0 0 32px}
+.sech h2{font-size:21px;font-weight:700}
+.secsub{color:#8d8172;font-size:13.5px;margin:0 0 16px 44px}
+.card{background:#111d2f;border:1px solid #22324a;border-radius:14px;padding:18px 20px}
+.req{list-style:none}
+.req li{position:relative;padding-right:22px;margin-bottom:12px;font-size:15.5px;line-height:1.95;color:#ddd0bd}
+.req li:last-child{margin-bottom:0}
+.req li:before{content:'\25C6';position:absolute;right:0;top:2px;color:#96394f;font-size:10px}
+.req b{color:#fff;font-weight:600}
+.subhead{font-size:13.5px;color:#8d8172;margin:22px 0 10px}
+.del{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border:1px solid #22324a;border-radius:12px;
+background:#111d2f;text-decoration:none;margin-bottom:10px;transition:border-color .15s,background .15s}
+a.del:hover{border-color:#96394f;background:#16233a}
+.di{flex:0 0 26px;text-align:center;font-size:14px;padding-top:2px}
+.dt{flex:1}
+.dt b{display:block;font-size:15.5px;margin-bottom:4px;line-height:1.7}
+.dt i{font-style:normal;color:#9c8f7e;font-size:14px;line-height:1.85;display:block}
+.dg{color:#8d8172;font-size:11.5px;border:1px solid #2a3a52;border-radius:6px;padding:2px 7px;
+white-space:nowrap;flex:0 0 auto;margin-top:3px}
+.who{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #1b2942;font-size:15px}
+.who:last-child{border-bottom:0}
+.who .nm{flex:1}
+.who .files{color:#9c8f7e;font-size:13px;direction:ltr;text-align:left}
+.who.me{background:#1a2a1f;border-radius:9px;padding:11px 12px;border:1px solid #2c4a35;margin:4px -12px}
+.who.me .nm b{color:#9fd8a0}
+.own{background:linear-gradient(180deg,#152a1e,#111d2f);border:1px solid #2c4a35;border-radius:14px;padding:20px;margin-top:16px}
+.own h4{font-size:16.5px;margin-bottom:10px;color:#9fd8a0}
+.own ul{list-style:none;margin-top:6px}
+.own li{position:relative;padding-right:20px;margin-bottom:9px;font-size:15px;line-height:1.9;color:#c9bca8}
+.own li:before{content:'\2190';position:absolute;right:0;color:#9fd8a0}
+.qa{border-right:3px solid #96394f;padding-right:14px;margin-bottom:20px}
+.chap{background:#111d2f;border:1px solid #2c4a35;border-radius:14px;padding:20px 22px;margin-top:16px}
+.chap h4{font-size:17px;color:#9fd8a0;margin-bottom:4px}
+.chap .cn{color:#8d8172;font-size:13px;margin-bottom:16px}
+.chap h5{font-size:15px;color:#e8c9a0;margin:18px 0 8px}
+.chap p{font-size:15px;line-height:2.05;color:#ddd0bd;margin-bottom:8px}
+.chap b{color:#fff;font-weight:600}
+.chap ul{list-style:none;margin:4px 0 0}
+.chap li{position:relative;padding-right:18px;margin-bottom:10px;font-size:15px;line-height:1.95;color:#c9bca8}
+.chap li:before{content:'\2022';position:absolute;right:0;color:#9fd8a0}
+.qa:last-child{margin-bottom:0}
+.q{font-size:15.5px;font-weight:600;margin-bottom:6px;line-height:1.8}
+.a{font-size:15px;color:#b9aa96;line-height:2}
+.a span{color:#6f6558;font-size:13px}
+.note{margin-top:34px;color:#7d7263;font-size:13px;line-height:1.9}
+.wait{background:#1b1f2b;border:1px dashed #3a4a63;border-radius:14px;padding:20px;color:#b9aa96;
+font-size:15.5px;line-height:2}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}}
+.card2{background:#16233a;border:1px solid #26374f;border-radius:14px;padding:18px;text-decoration:none;
+display:block;transition:border-color .15s,background .15s}
+.card2:hover{border-color:#96394f;background:#1b2a45}
+.card2 .num{width:34px;height:34px;border-radius:50%;background:#96394f;display:flex;align-items:center;
+justify-content:center;font-weight:700;font-size:15px;margin-bottom:12px}
+.card2 b{display:block;font-size:18px;margin-bottom:3px}
+.card2 i{font-style:normal;color:#8d8172;font-size:13px;direction:ltr;display:block}
+.card2 .st{margin-top:12px;font-size:12.5px;color:#c3b4a0}
+.card2.soon{opacity:.72}
+.card2.soon .num{background:#3a4a63}
+.badge{display:inline-block;background:#1f3b2e;color:#8fd6a8;border-radius:6px;padding:2px 8px;font-size:11.5px}
+.badge.w{background:#3a3325;color:#e0c58a}
+</style>
+</head>
+<body><div class="wrap">
+<a class="back" href="index.html">&larr; كل المواد</a>
+<h1>هياكل البيانات</h1>
+<p class="en">Data Structures</p>
+<p class="lead">من الـ arrays والـ linked lists لحد الـ stack والـ queue، والعملي مشروع C++ على Console من غير GUI.</p>
+<div class="sec">
+<div class="sech"><span class="n">١</span><h2>المطلوب في المادة</h2></div>
+<p class="secsub">كلام الدكتور بالمعنى.</p>
+<div class="card"><ul class="req"><li>التيم <b>بحد أقصى ٧</b> أفراد.</li><li>نعمل <b>Project</b> نستخدم فيه واحدة أو أكتر من الـ <b>Data Structures</b> اللي درسناها، على مثال حقيقي زي <b>Library</b> أو أي فكرة مناسبة.</li><li>كلنا شغالين <b>C++</b>، ومش محتاج يبقى فيه <b>GUI</b> — المشروع لازم يشتغل مظبوط.</li><li>المناقشة: نشرح فكرة المشروع واستخدمنا الـ Data Structures إزاي فيه، وكل واحد لازم يكون فاهم كل حاجة في المشروع.</li><li>العملي هتتسأل في <b>الكود اللي انت كاتبه</b>، فالمهم تبقى فاهمه.</li><li>المشروع اللي عملناه: <b>Student Course Registration System</b> — من الأفكار اللي الدكتور اقترحها.</li></ul></div>
+</div>
+
+<div class="sec">
+<div class="sech"><span class="n">٢</span><h2>اللي هنسلمه</h2></div>
+<p class="secsub">الحاجات اللي احنا عملناها بإيدينا وبنسلّمها فعلاً — كل واحدة وشرحها تحتها.</p>
+<a class="del" href="ds/main.cpp" target="_blank" rel="noopener"><span class="di">{ }</span><span class="dt"><b>main.cpp</b><i>الواجهة بس: المنيو، وقراءة الرقم اللي المستخدم بيكتبه، وبيتنادي على دوال registration.h. مفيش منطق هنا.</i></span><span class="dg">C++</span></a>
+<a class="del" href="ds/data_structures.h" target="_blank" rel="noopener"><span class="di">{ }</span><span class="dt"><b>data_structures.h</b><i>التلات هياكل مكتوبين من الصفر: الـ linked list، والـ queue، والـ stack.</i></span><span class="dg">C++</span></a>
+<a class="del" href="ds/registration.h" target="_blank" rel="noopener"><span class="di">{ }</span><span class="dt"><b>registration.h</b><i>المنطق كله: إضافة ومسح طالب، تسجيل وانسحاب من مادة، قائمة الانتظار، والتراجع.</i></span><span class="dg">C++</span></a>
+<div class="del"><span class="di">&#9654;</span><span class="dt"><b>طريقة التشغيل</b><i>نزّل التلات ملفات في فولدر واحد، وبعدين <span dir="ltr" style="display:inline-block;font-family:monospace">g++ -std=c++11 main.cpp -o ds_project</span>، أو افتح <span dir="ltr" style="display:inline-block">main.cpp</span> في Code::Blocks واضغط F9.</i></span><span class="dg">تشغيل</span></div><p class="subhead">شرح الكود بالفيديو — للمراجعة، مش حاجة بنسلّمها</p><a class="del" href="https://hffcccbugv-arch.github.io/qatma/videos/ds/explainer.mp4" target="_blank" rel="noopener"><span class="di">&#9654;</span><span class="dt"><b>مشروع هياكل البيانات كامل</b><i>التلات ملفات واحد واحد: main.cpp و registration.h و data_structures.h — 30.2 دقيقة</i></span><span class="dg">فيديو</span></a><a class="del" href="https://hffcccbugv-arch.github.io/qatma/videos/ds/5-ds-data-structures.mp4" target="_blank" rel="noopener"><span class="di">&#9654;</span><span class="dt"><b>data_structures.h</b><i>الهياكل التلاتة: linked list و queue و stack، سطر سطر مع أسئلة متوقعة — 0.0 دقيقة</i></span><span class="dg">فيديو</span></a><a class="del" href="https://hffcccbugv-arch.github.io/qatma/videos/ds/ds-registration.mp4" target="_blank" rel="noopener"><span class="di">&#9654;</span><span class="dt"><b>registration.h</b><i>منطق النظام: التسجيل، والإسقاط، والطابور، والـ undo، مع أسئلة متوقعة — 0.0 دقيقة</i></span><span class="dg">فيديو</span></a><a class="del" href="https://hffcccbugv-arch.github.io/qatma/videos/ds/ds-main.mp4" target="_blank" rel="noopener"><span class="di">&#9654;</span><span class="dt"><b>main.cpp</b><i>المنيو، وقراءة الإدخال بأمان، وربط كل اختيار بدالته، مع أسئلة متوقعة — 0.0 دقيقة</i></span><span class="dg">فيديو</span></a>
+</div>
+
+<div class="sec">
+<div class="sech"><span class="n">٣</span><h2>التقسيم / انت مسؤول عن إيه</h2></div>
+<p class="secsub">التيم بحد أقصى ٧ أفراد، وده تقسيم على ٧ أدوار — كل دور واخد ملفه أو الجزء بتاعه في الكود.</p>
+<div class="own"><h4>المشروع <b>Student Course Registration System</b> — التقسيم على ٧.</h4><ul><li>كل واحد مسؤول عن الجزء بتاعه في الكود، ويبقى قادر يشرحه سطر بسطر.</li><li>القاعدة من الدكتور: <b>كل واحد لازم يبقى فاهم المشروع كله</b> — التقسيم تنظيم للشغل، مش عذر إنك ماتعرفش الباقي.</li><li>اللي هتتسأل فيه هو <b>الكود اللي انت كاتبه</b>، والمناقشة بتبدأ من عنده.</li></ul></div>
+<div class="card" style="margin-top:14px">
+<div class="who"><span class="nm"><b>١. الـ Linked List</b> — الـ <span dir="ltr" style="display:inline-block">StudentList</span>: إضافة طالب، مسحه، عرض الطلاب، والبحث بالـ id، وتحرير الذاكرة في الـ destructor.</span><span class="files">data_structures.h</span></div>
+<div class="who"><span class="nm"><b>٢. الـ Queue والـ Stack</b> — الـ <span dir="ltr" style="display:inline-block">WaitQueue</span> (قائمة الانتظار) والـ <span dir="ltr" style="display:inline-block">ActionStack</span> (التراجع)، بالـ enqueue و dequeue و push و pop.</span><span class="files">data_structures.h</span></div>
+<div class="who"><span class="nm"><b>٣. الطلاب</b> — <span dir="ltr" style="display:inline-block">addStudent</span> و <span dir="ltr" style="display:inline-block">deleteStudent</span> و <span dir="ltr" style="display:inline-block">showStudents</span>، ورسائل الخطأ (id مكرر، طالب مش موجود).</span><span class="files">registration.h</span></div>
+<div class="who"><span class="nm"><b>٤. المواد والتسجيل</b> — <span dir="ltr" style="display:inline-block">registerStudent</span> و <span dir="ltr" style="display:inline-block">dropCourse</span> و <span dir="ltr" style="display:inline-block">showCourses</span>، والتحقق من الـ capacity.</span><span class="files">registration.h</span></div>
+<div class="who"><span class="nm"><b>٥. الانتظار والتراجع</b> — <span dir="ltr" style="display:inline-block">processWaitlist</span> و <span dir="ltr" style="display:inline-block">undoLast</span>، والربط بين الـ Queue والـ Stack والمنطق.</span><span class="files">registration.h</span></div>
+<div class="who"><span class="nm"><b>٦. الواجهة</b> — المنيو العشرة أوامر، وقراءة الإدخال والتحقق منه، وربط كل أمر بدالته.</span><span class="files">main.cpp</span></div>
+<div class="who"><span class="nm"><b>٧. الاختبار والشرح</b> — تجربة كل أمر ببيانات حقيقية، وتدوين الناتج، وكتابة شرح المشروع اللي بيتقال في المناقشة.</span><span class="files">الكل</span></div>
+</div>
+<div class="chap">
+<h4>تلات حاجات لازم تعرفها عن المشروع</h4>
+<p class="cn">دول جوه المشروع نفسه، ولو الدكتور سأل عنهم الإجابة واضحة.</p>
+<ul>
+<li><b>رسائل البرنامج إنجليزي عن قصد</b> — عشان مفيش مشاكل encoding للعربي في الـ console. الكود والتعليقات إنجليزي برضه.</li>
+<li><b>المواد بتتعمل جوه <code>seedCourses</code></b> في registration.h — مفيش ملفات إدخال بتتقري، والبرنامج بيبدأ والمواد موجودة.</li>
+<li><b>الحفظ والتحميل من ملف مش متعمل</b> — البيانات بتضيع لما البرنامج يقفل، والتراجع بيغطي الجلسة الحالية بس.</li>
+</ul>
+</div>
+</div>
+
+<div class="sec">
+<div class="sech"><span class="n">٤</span><h2>أسئلة المناقشة</h2></div>
+<p class="secsub">دي اللي متوقع تتسأل فيها، وكل سؤال تحته إجابة تقدر تقولها بصوتك.</p>
+<div class="qa"><div class="q">كل هيكل مستخدم في إيه وليه؟</div><div class="a"><span>تقولها كده: </span>Linked List للطلاب لأن عددهم مش ثابت، وQueue لكل مادة للانتظار عشان اللي جه الأول ياخد المكان الأول، وStack للتراجع لأن آخر عملية هي اللي بترجع أول.</div></div>
+<div class="qa"><div class="q">ليه Linked List مش Array؟</div><div class="a"><span>تقولها كده: </span>الحجم مش معروف مقدماً وبيتغير، والمسح من نص الـ array بيزحزح كل اللي بعده. هنا بغيّر مؤشرين وبس.</div></div>
+<div class="qa"><div class="q">ليه Queue للانتظار؟</div><div class="a"><span>تقولها كده: </span>عشان العدل: الإدخال من الآخر والخروج من الأول، فاللي جه الأول ياخد المكان الأول.</div></div>
+<div class="qa"><div class="q">ليه Stack للتراجع؟</div><div class="a"><span>تقولها كده: </span>آخر عملية هي آخر حاجة دخلت الستاك، فبترجع أول واحدة — وده الـ LIFO.</div></div>
+<div class="qa"><div class="q">التقسيم على الملفات شغال إزاي؟</div><div class="a"><span>تقولها كده: </span>main.cpp فيه المنيو وقراءة الأرقام وبينادي الدوال. registration.h فيه المنطق كله. data_structures.h فيه التلات هياكل. main.cpp بيعمل include للتانيين، والتلات ملفات لازم يفضلوا في نفس الفولدر.</div></div>
+<div class="qa"><div class="q">إيه اللي مش متعمل في المشروع؟</div><div class="a"><span>تقولها كده: </span>الحفظ والتحميل من ملف مش متعمل، فالبيانات بتضيع لما البرنامج يقفل، والتراجع بيغطي الجلسة الحالية بس. والترتيب بالاسم مش جزء من المطلوب.</div></div>
+</div>
+
+<p class="note">اللينكات بتفتح في تاب جديد: ملفات المشروع على نفس الموقع، والباقي على Google Drive.</p>
+</div><script src="../js/video-duration.js" defer></script>
+</body></html>
